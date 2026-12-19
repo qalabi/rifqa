@@ -763,6 +763,9 @@ html[lang="en"] .hero h1{font-size:clamp(24px,2.9vw,34px);max-width:26ch}
 .dot.err{background:#b4453c}
 .src{margin-inline-start:auto;font-size:12px}
 .src a{color:var(--muted);text-decoration:underline;text-underline-offset:2px}
+.linkbtn{color:var(--muted);text-decoration:underline;text-underline-offset:2px;font-size:12px;margin-inline-start:10px}
+.linkbtn:hover{color:var(--text)}
+.datanote{font-size:12px;line-height:1.7;color:var(--muted);margin:0 0 14px;max-width:78ch}
 
 /* layout */
 .grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,440px);gap:20px;align-items:start;padding-bottom:40px}
@@ -839,6 +842,14 @@ footer.site .sp{flex:1}
 .pop{font-size:13px;line-height:1.4}
 .pop b{display:block;margin-bottom:2px}
 .sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+@media (max-width:640px){
+  .hero{padding:18px 0 58px}
+  .hero p{display:none}
+  .hero h1{font-size:23px;max-width:22ch}
+  .hero .kicker{font-size:10px;letter-spacing:2px}
+  .card h3{font-size:17px}
+  .card .dist{min-width:64px;padding:5px 8px}
+}
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
 </head>
@@ -905,8 +916,10 @@ footer.site .sp{flex:1}
     <span class="src">
       <span data-i18n="srcLabel">البيانات:</span>
       <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>
+      <button class="linkbtn" id="refresh" type="button" data-i18n="refresh">تحديث</button>
     </span>
   </div>
+  <p class="datanote" id="dataNote" hidden></p>
 
   <div class="grid">
     <div class="list" id="list"></div>
@@ -1022,6 +1035,10 @@ const T = {
     chCount: (a, b) => `${a} من ${b} عندهم قناة حجز منشورة`,
     src: 'المصدر',
     siteBtn: 'موقع المطعم',
+    ratingMap: 'التقييم على الخريطة',
+    noRatingSrc: 'مفيش تقييمات من المصدر',
+    dataNote: 'OpenStreetMap مفيهوش تقييمات ولا أسعار. زر «التقييم على الخريطة» بيفتح المكان على خرائط جوجل بإحداثياته بالظبط، والتقييم الحقيقي هناك.',
+    refresh: 'تحديث',
     waHint: 'الرقم المنشور للمطعم تليفون عادي، ومش مضمون إنه على واتساب. لو واتساب قال إن الرقم مش موجود، اختار «تليفون» واتصل عليه مباشرة.'
   },
   en: {
@@ -1093,6 +1110,10 @@ const T = {
     chCount: (a, b) => `${a} of ${b} publish a booking channel`,
     src: 'Source',
     siteBtn: 'Website',
+    ratingMap: 'Rating on the map',
+    noRatingSrc: 'No ratings in the source',
+    dataNote: 'OpenStreetMap carries no ratings or prices. "Rating on the map" opens the place on Google Maps at its exact coordinates, where the real rating lives.',
+    refresh: 'Refresh',
     waHint: 'The restaurant publishes a regular phone number, which may not be on WhatsApp. If WhatsApp says the number is not on it, pick Phone and call directly.'
   }
 };
@@ -1454,10 +1475,11 @@ function dedupeSort(items) {
   return out.slice(0, 80);
 }
 
-async function doSearch() {
+async function doSearch(force) {
   if (!state.center) return;
   const key = cacheKey();
-  const cached = readCache(key);
+  if (force) { try { localStorage.removeItem(key); } catch (e) {} }
+  const cached = force ? null : readCache(key);
   if (cached) {
     state.items = dedupeSort(cached.items);
     renderResults(true);
@@ -1493,6 +1515,8 @@ function renderResults(fromCache) {
   if (!all.length) { renderEmpty(t('none')); setStatus(t('none'), 'err'); return; }
   const place = state.placeName || `${state.center.lat.toFixed(3)}, ${state.center.lng.toFixed(3)}`;
   setStatus(t('found', n, fmtRadius(state.radius), place) + ` · ${t('chCount', withCh, all.length)}` + (fromCache ? ` · ${t('fromCache')}` : ''), 'ok');
+  const note = document.getElementById('dataNote');
+  if (note) { note.textContent = t('dataNote'); note.hidden = false; }
   const list = $('#list');
   list.innerHTML = shown.map(cardHTML).join('');
   $$('.card', list).forEach(el => {
@@ -1543,7 +1567,7 @@ function cardHTML(it) {
     <div class="tags">${chans.join('')}${hours}${price}${osm}</div>
     <div class="acts">
       ${bookBtn}
-      <a class="btn ghost small" href="${gmaps(it.lat, it.lng)}" target="_blank" rel="noopener">${esc(t('rating'))} ↗</a>
+      <a class="btn ghost small" href="${gmaps(it.lat, it.lng)}" target="_blank" rel="noopener" title="${esc(t('noRatingSrc'))}">${esc(t('ratingMap'))} ↗</a>
       <a class="btn ghost small" href="https://www.google.com/maps/dir/?api=1&destination=${it.lat.toFixed(6)},${it.lng.toFixed(6)}" target="_blank" rel="noopener">${esc(t('directions'))}</a>
     </div>
   </article>`;
@@ -1729,6 +1753,12 @@ function closeSheet() {
 }
 
 /* ---------- storage ---------- */
+function savePrefs() {
+  try { localStorage.setItem('rifqa:prefs', JSON.stringify({ r: state.radius, types: state.types })); } catch (e) {}
+}
+function readPrefs() {
+  try { return JSON.parse(localStorage.getItem('rifqa:prefs') || 'null'); } catch (e) { return null; }
+}
 function readProfile() { try { return JSON.parse(localStorage.getItem('rifqa:profile') || '{}'); } catch (e) { return {}; } }
 function writeProfile(p) { try { localStorage.setItem('rifqa:profile', JSON.stringify(p)); } catch (e) {} }
 function readRequests() { try { return JSON.parse(localStorage.getItem('rifqa:requests') || '[]'); } catch (e) { return []; } }
@@ -1803,6 +1833,8 @@ function wirePlaceSearch() {
     geocodeAndSearch(v);
   });
   $('#geo').addEventListener('click', locate);
+  const rf = document.getElementById('refresh');
+  if (rf) rf.addEventListener('click', () => { if (state.center) doSearch(true); });
 }
 async function suggest(v) {
   try {
@@ -1878,6 +1910,7 @@ function wireChips() {
     b.addEventListener('click', () => {
       state.radius = +b.dataset.r;
       $$('[data-r]').forEach(x => x.setAttribute('aria-pressed', String(x === b)));
+      savePrefs();
       if (state.center) doSearch();
     });
   });
@@ -1891,6 +1924,7 @@ function wireChips() {
         state.types = state.types.filter(x => x !== ty);
       } else state.types.push(ty);
       $$('[data-type]').forEach(x => x.setAttribute('aria-pressed', String(state.types.includes(x.dataset.type))));
+      savePrefs();
       if (state.center) doSearch();
     });
   });
@@ -1899,8 +1933,10 @@ function wireChips() {
 function init() {
   const saved = (() => { try { return localStorage.getItem('rifqa:lang'); } catch (e) { return null; } })();
   const params = new URLSearchParams(location.search);
-  state.radius = +(params.get('r') || 2000);
+  const prefs = readPrefs();
+  state.radius = +(params.get('r') || (prefs && prefs.r) || 2000);
   if (params.get('types')) state.types = params.get('types').split(',').filter(x => ['restaurant','fast_food','cafe'].includes(x));
+  else if (prefs && Array.isArray(prefs.types) && prefs.types.length) state.types = prefs.types.filter(x => ['restaurant','fast_food','cafe'].includes(x));
   if (!state.types.length) state.types = ['restaurant'];
   applyLang(params.get('lang') || saved || 'ar');
   wireChips();
