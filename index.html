@@ -970,7 +970,7 @@ const T = {
     dir: 'rtl', brand: 'رِفقة',
     kicker: 'أقرب طاولة',
     h1: 'أقرب المطاعم حواليك، <em>وطلب الحجز يوصل للمطعم</em> نفسه.',
-    heroP: 'مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap، وقناة حجز حقيقية لكل مطعم: واتساب، تليفون، أو بريده المنشور. مفيش تأكيد وهمي ومفيش دفع.',
+    heroP: 'مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap. لكل مطعم وسيلة تواصل اللي هو ناشرها بنفسه: اتصال، إيميل، أو واتساب لو ناشره. الطلب بيوصله، وهو اللي يأكد — مفيش تأكيد وهمي ومفيش دفع.',
     searchPh: 'مدينة أو حي أو مطعم',
     useMine: 'استخدم موقعي',
     searchBtn: 'ابحث هنا',
@@ -998,19 +998,19 @@ const T = {
     walkNote: 'تقديري',
     hours: 'المواعيد',
     price: 'الأسعار',
-    book: 'احجز طاولة',
+    book: 'اطلب حجز',
     rating: 'التقييم',
     directions: 'الاتجاهات',
-    noChannel: 'مفيش قناة حجز منشورة',
-    chWa: 'واتساب', chCall: 'تليفون', chMail: 'إيميل', chSite: 'موقعه',
-    noChannelLong: 'المطعم ده مش ناشر رقم ولا بريد على OpenStreetMap. مفيش مسار حجز حقيقي — عندك موقعه أو تقييمه بس.',
+    noChannel: 'مفيش وسيلة تواصل منشورة',
+    chWa: 'واتساب', chCall: 'اتصال', chMail: 'إيميل', chSite: 'موقعه',
+    noChannelLong: 'المطعم ده مش ناشر رقم ولا بريد على OpenStreetMap، فمفيش طريقة توصل له من هنا — عندك موقعه أو مكانه على الخريطة بس.',
     bookTitle: 'طلب حجز',
     step1: '١ البيانات', step2: '٢ الإرسال',
     fDate: 'التاريخ', fTime: 'الوقت', fParty: 'عدد الأفراد', fName: 'اسمك', fPhone: 'تليفونك',
     fNote: 'ملاحظة (اختياري)',
-    chLabel: 'قناة الإرسال',
+    chLabel: 'وسيلة الإرسال',
     previewHd: 'الرسالة اللي هتتبعت زي ما هي',
-    notice: 'الطلب بيتفتح في واتسابك أو تطبيق التليفون على قناة المطعم المنشورة. المطعم هو اللي يأكد الحجز. إحنا مش بنأكد ولا بنحفظ حجز من عندنا، ومفيش أي دفع.',
+    notice: 'الطلب بيتفتح في واتسابك أو تطبيق التليفون أو بريدك، على وسيلة التواصل اللي المطعم ناشرها بنفسه. المطعم هو اللي يأكد. إحنا مش بنأكد حجز ولا بنضمن وصوله، ومفيش أي دفع.',
     openWa: 'افتح واتساب وابعت',
     callNow: 'اتصل بالمطعم',
     mailIt: 'افتح الإيميل وابعت',
@@ -1031,8 +1031,8 @@ const T = {
     msgOut: 'الطلب ده اتبعت من موقع رِفقة. برجاء تأكيد الحجز أو اقتراح وقت تاني.',
     noHours: 'المواعيد مش منشورة',
     approx: 'حوالي',
-    onlyCh: 'فيه قناة حجز',
-    chCount: (a, b) => `${a} من ${b} عندهم قناة حجز منشورة`,
+    onlyCh: 'فيه وسيلة تواصل',
+    chCount: (a, b) => `${a} من ${b} ناشرين وسيلة تواصل`,
     src: 'المصدر',
     siteBtn: 'موقع المطعم',
     ratingMap: 'التقييم على الخريطة',
@@ -1045,7 +1045,7 @@ const T = {
     dir: 'ltr', brand: 'RIFQA',
     kicker: 'The nearest table',
     h1: 'The nearest restaurants, <em>with a booking request that reaches them</em>.',
-    heroP: 'Distances computed from your real location on OpenStreetMap data, and a real channel for each restaurant: WhatsApp, phone, or its published email. No fake confirmations, no payments.',
+    heroP: 'Distances computed from your real location on OpenStreetMap data. Each restaurant shows the contact it publishes itself: a phone number, an email, or WhatsApp when it publishes one. Your request reaches it and it confirms. No fake confirmations, no payments.',
     searchPh: 'City, area or restaurant',
     useMine: 'Use my location',
     searchBtn: 'Search here',
@@ -1073,19 +1073,19 @@ const T = {
     walkNote: 'estimate',
     hours: 'Hours',
     price: 'Price',
-    book: 'Book a table',
+    book: 'Request a table',
     rating: 'Rating',
     directions: 'Directions',
-    noChannel: 'No published booking channel',
-    chWa: 'WhatsApp', chCall: 'Phone', chMail: 'Email', chSite: 'Website',
-    noChannelLong: 'This restaurant publishes no phone or email on OpenStreetMap, so there is no real booking path — only its website or its rating.',
+    noChannel: 'No published contact',
+    chWa: 'WhatsApp', chCall: 'Call', chMail: 'Email', chSite: 'Website',
+    noChannelLong: 'This restaurant publishes no phone or email on OpenStreetMap, so there is no way to reach it from here — only its website or its spot on the map.',
     bookTitle: 'Booking request',
     step1: '1 Details', step2: '2 Send',
     fDate: 'Date', fTime: 'Time', fParty: 'Party size', fName: 'Your name', fPhone: 'Your phone',
     fNote: 'Note (optional)',
     chLabel: 'Send through',
     previewHd: 'The message, exactly as it will be sent',
-    notice: 'The request opens in your own WhatsApp or phone app on the restaurant\'s published channel. The restaurant confirms. We do not confirm, hold, or take payment.',
+    notice: 'The request opens in your own WhatsApp, phone app or email, on the contact the restaurant publishes itself. The restaurant confirms. We do not confirm a booking, cannot guarantee delivery, and take no payment.',
     openWa: 'Open WhatsApp and send',
     callNow: 'Call the restaurant',
     mailIt: 'Open email and send',
@@ -1106,8 +1106,8 @@ const T = {
     msgOut: 'Sent from RIFQA. Please confirm the table or suggest another time.',
     noHours: 'Hours not published',
     approx: 'about',
-    onlyCh: 'Has a channel',
-    chCount: (a, b) => `${a} of ${b} publish a booking channel`,
+    onlyCh: 'Has a contact',
+    chCount: (a, b) => `${a} of ${b} publish a contact`,
     src: 'Source',
     siteBtn: 'Website',
     ratingMap: 'Rating on the map',
@@ -1195,6 +1195,14 @@ function waNumber(p) {
   const s = normPhone(p);
   return s.replace(/^\+/, '');
 }
+function waNumberFor(it) {
+  if (it.wa) return waNumber(it.wa);
+  const w = String(it.website || '');
+  const m = w.match(/wa\.me\/(\d{6,15})/i) || w.match(/(?:api\.)?whatsapp\.com\/send\/?\?(?:[^#]*&)?phone=(\d{6,15})/i);
+  return m ? (m[1] || m[2]) : '';
+}
+function hasContact(it) { return !!(it.wa || it.phone || it.email); }
+
 function cuisineLabel(c) {
   if (!c) return '';
   const first = String(c).split(/[;,]/)[0].trim().toLowerCase().replace(/\s+/g, '_');
@@ -1509,8 +1517,8 @@ async function doSearch(force) {
 
 function renderResults(fromCache) {
   const all = state.items;
-  const withCh = all.filter(x => x.wa || x.phone || x.email).length;
-  const shown = state.onlyChannel ? all.filter(x => x.wa || x.phone || x.email) : all;
+  const withCh = all.filter(hasContact).length;
+  const shown = state.onlyChannel ? all.filter(hasContact) : all;
   const n = shown.length;
   if (!all.length) { renderEmpty(t('none')); setStatus(t('none'), 'err'); return; }
   const place = state.placeName || `${state.center.lat.toFixed(3)}, ${state.center.lng.toFixed(3)}`;
@@ -1532,11 +1540,11 @@ function renderResults(fromCache) {
 
 function cardHTML(it) {
   const chans = [];
-  if (it.wa || it.phone) chans.push(`<span class="tag ch">${esc(t('chWa'))}</span>`);
+  if (waNumberFor(it)) chans.push(`<span class="tag ch">${esc(t('chWa'))}</span>`);
   if (it.phone) chans.push(`<span class="tag ch">${esc(t('chCall'))}</span>`);
   if (it.email) chans.push(`<span class="tag ch">${esc(t('chMail'))}</span>`);
   if (it.website) chans.push(`<span class="tag">${esc(t('chSite'))}</span>`);
-  const hasChannel = !!(it.wa || it.phone || it.email);
+  const hasChannel = hasContact(it);
   const cu = cuisineLabel(it.cuisine);
   const addr = [it.street, it.city].filter(Boolean).join('، ');
   const hours = it.hours ? `<span class="tag">${esc(t('hours'))}: ${esc(it.hours)}</span>` : '';
@@ -1613,7 +1621,7 @@ function drawMarkers() {
   state.meMarker = L.marker([state.center.lat, state.center.lng], { icon: meIcon, zIndexOffset: 900 }).addTo(state.map);
   state.meMarker.bindPopup(`<div class="pop"><b>${esc(state.placeName || (state.lang === 'ar' ? 'موقعك' : 'You'))}</b></div>`);
   const icon = L.divIcon({ className: '', html: '<div class="pin"></div>', iconSize: [22, 22], iconAnchor: [11, 11] });
-  const vis = state.onlyChannel ? state.items.filter(x => x.wa || x.phone || x.email) : state.items;
+  const vis = state.onlyChannel ? state.items.filter(hasContact) : state.items;
   vis.forEach(it => {
     const m = L.marker([it.lat, it.lng], { icon }).addTo(state.layer);
     m.bindPopup(`<div class="pop"><b>${esc(it.name)}</b>${esc(fmtDist(it.dist))} · ${esc(cuisineLabel(it.cuisine) || '')}</div>`);
@@ -1635,7 +1643,7 @@ function selectItem(id, pan) {
 /* ---------- booking ---------- */
 function channelsOf(it) {
   const out = [];
-  if (it.wa || it.phone) out.push('wa');
+  if (waNumberFor(it)) out.push('wa');
   if (it.phone) out.push('call');
   if (it.email) out.push('mail');
   if (it.website) out.push('site');
@@ -1666,7 +1674,7 @@ function openBooking(id) {
   const chans = channelsOf(it);
   if (!chans.length) return;
   const prof = readProfile();
-  const f = { date: todayISO(), time: '20:00', party: 2, name: prof.name || '', phone: prof.phone || '', note: '', chan: (it.wa ? 'wa' : (chans.includes('call') ? 'call' : chans[0])) };
+  const f = { date: todayISO(), time: '20:00', party: 2, name: prof.name || '', phone: prof.phone || '', note: '', chan: (waNumberFor(it) ? 'wa' : (chans.includes('call') ? 'call' : chans[0])) };
   renderSheet(it, f, 1);
 }
 function renderSheet(it, f, step) {
@@ -1692,7 +1700,7 @@ function renderSheet(it, f, step) {
         <div class="full"><label>${esc(t('chLabel'))}</label><div class="chan" id="chan">${chanUI}</div></div>
       </div>
       <div class="preview"><div class="hd">${esc(t('previewHd'))}</div>${esc(msg)}</div>
-      <div class="notice">${esc(t('notice'))}${(f.chan === 'wa' && !it.wa) ? '<br><br>' + esc(t('waHint')) : ''}</div>
+      <div class="notice">${esc(t('notice'))}</div>
       <div style="display:flex;gap:8px;margin-top:14px;flex-wrap:wrap">
         <button class="btn gold" id="send" type="button" style="flex:1;min-width:200px">${esc(primary)}</button>
         <button class="btn ghost" data-close type="button">${esc(t('notNow'))}</button>
@@ -1732,7 +1740,7 @@ function renderSheet(it, f, step) {
       if (!f.phone) { alert(t('reqPhone')); return; }
       const msg2 = buildMessage(it, f);
       let url = '';
-      if (f.chan === 'wa') url = `https://wa.me/${waNumber(it.wa || it.phone)}?text=${encodeURIComponent(msg2)}`;
+      if (f.chan === 'wa') url = `https://wa.me/${waNumberFor(it)}?text=${encodeURIComponent(msg2)}`;
       else if (f.chan === 'call') url = `tel:${normPhone(it.phone)}`;
       else if (f.chan === 'mail') url = `mailto:${it.email}?subject=${encodeURIComponent(`${t('msgIntro')} — ${it.name} · ${f.date} ${f.time}`)}&body=${encodeURIComponent(msg2)}`;
       else url = it.website;
