@@ -852,7 +852,7 @@ footer.site .sp{flex:1}
 }
 @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
 </style>
-</head>
+<link rel="canonical" href="https://qalabi.github.io/rifqa/><link rel="alternate" hreflang="ar" href="https://qalabi.github.io/rifqa/index-en.html"><link rel="alternate" hreflang="en" href="https://qalabi.github.io/rifqa/><link rel="alternate" hreflang="x-default" href="https://qalabi.github.io/rifqa/index-en.html"></head>
 <body>
 <header class="site">
   <div class="wrap bar">
@@ -1948,7 +1948,7 @@ function init() {
   if (params.get('types')) state.types = params.get('types').split(',').filter(x => ['restaurant','fast_food','cafe'].includes(x));
   else if (prefs && Array.isArray(prefs.types) && prefs.types.length) state.types = prefs.types.filter(x => ['restaurant','fast_food','cafe'].includes(x));
   if (!state.types.length) state.types = ['restaurant'];
-  applyLang(params.get('lang') || saved || 'ar');
+  applyLang(params.get('lang') || saved || (document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'));
   wireChips();
   wirePlaceSearch();
   $$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
