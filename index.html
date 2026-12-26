@@ -1822,6 +1822,7 @@ function applyLang(lang) {
   $$('[data-i18n]').forEach(el => { const k = el.dataset.i18n; if (d[k] != null) el.textContent = d[k]; });
   $$('[data-i18n-html]').forEach(el => { const k = el.dataset.i18nHtml; if (d[k] != null) el.innerHTML = d[k]; });
   $$('[data-i18n-ph]').forEach(el => { const k = el.dataset.i18nPh; if (d[k] != null) el.placeholder = d[k]; });
+  if (window.__qmailRender) { try { window.__qmailRender(lang); } catch (e) {} }
   $$('[data-r]').forEach(b => { b.textContent = ({ 500: d.r500, 1000: d.r1, 2000: d.r2, 4000: d.r4 })[b.dataset.r]; });
   $$('[data-type]').forEach(b => { b.textContent = ({ restaurant: d.tRest, fast_food: d.tFast, cafe: d.tCafe })[b.dataset.type]; });
   try { localStorage.setItem('rifqa:lang', lang); } catch (e) {}
