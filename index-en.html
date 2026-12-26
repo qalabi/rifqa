@@ -1596,22 +1596,28 @@ function initMap() {
   if (state.map || typeof L === 'undefined') return;
   state.map = L.map('map', { zoomControl: true, scrollWheelZoom: false, attributionControl: true })
     .setView([24, 20], 2);
-  const esri = L.tileLayer('https://server.arcgisonline.com/ArcGIS/rest/services/Canvas/World_Light_Gray_Base/MapServer/tile/{z}/{y}/{x}', {
+  /* بلاطات OSM الرسمية: مجانية ومسموح استخدامها بالشروط (إسناد ظاهر، ومن غير سحب جماعي).
+     البلاطات دي كانت Esri من غير مفتاح، وده مخالف لشروطهم وممكن يتقفل الدومين في أي وقت. */
+  const osm = L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
     maxZoom: 19,
-    attribution: 'Tiles &copy; Esri &middot; Data &copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
   });
-  let tileErrs = 0, swapped = false;
-  esri.on('tileerror', () => {
-    if (++tileErrs > 5 && !swapped) {
-      swapped = true;
-      state.map.removeLayer(esri);
-      L.tileLayer('https://tile.openstreetmap.org/{z}/{x}/{y}.png', {
-        maxZoom: 19,
-        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
-      }).addTo(state.map);
+  let tileErrs = 0, tileNoted = false;
+  osm.on('tileerror', () => {
+    if (++tileErrs > 5 && !tileNoted) {
+      tileNoted = true;
+      const host = document.getElementById('map');
+      if (host && !document.getElementById('mapTileNote')) {
+        const n = document.createElement('div');
+        n.id = 'mapTileNote';
+        n.setAttribute('role', 'status');
+        n.style.cssText = 'position:absolute;inset-inline:10px;bottom:10px;z-index:600;background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:8px 10px;font:400 12.5px/1.5 system-ui,sans-serif;color:#41505f;box-shadow:0 2px 8px rgba(0,0,0,.08)';
+        n.textContent = 'The map image is not loading right now. The list and numbers still work.';
+        host.appendChild(n);
+      }
     }
   });
-  esri.addTo(state.map);
+  osm.addTo(state.map);
   state.layer = L.layerGroup().addTo(state.map);
 }
 function drawMarkers() {
