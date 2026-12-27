@@ -1811,10 +1811,12 @@ function renderMine() {
 
 /* ---------- language ---------- */
 function applyLang(lang) {
+  /* صفحات المسارات /fr/ …: اللغة مثبتة، والترجمة بتحصل في rifqa-lang.js فوق النص العربي */
+  const fixed = window.RF_FIXED_LANG;
   state.lang = lang;
-  const d = T[lang];
-  document.documentElement.lang = lang;
-  document.documentElement.dir = d.dir;
+  const d = T[lang] || T.ar;
+  document.documentElement.lang = fixed || lang;
+  document.documentElement.dir = fixed ? (fixed === 'ur' ? 'rtl' : 'ltr') : d.dir;
   $('#brandName').textContent = d.brand;
   const sub = document.getElementById('brandSub');
   if (sub) sub.textContent = lang === 'ar' ? 'RIFQA' : 'رِفقة';
@@ -1957,10 +1959,14 @@ function init() {
   if (params.get('types')) state.types = params.get('types').split(',').filter(x => ['restaurant','fast_food','cafe'].includes(x));
   else if (prefs && Array.isArray(prefs.types) && prefs.types.length) state.types = prefs.types.filter(x => ['restaurant','fast_food','cafe'].includes(x));
   if (!state.types.length) state.types = ['restaurant'];
-  applyLang(params.get('lang') || saved || (document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'));
+  applyLang(window.RF_FIXED_LANG || params.get('lang') || saved || (document.documentElement.getAttribute('lang') === 'en' ? 'en' : 'ar'));
   wireChips();
   wirePlaceSearch();
-  $$('[data-lang]').forEach(b => b.addEventListener('click', () => applyLang(b.dataset.lang)));
+  $$('[data-lang]').forEach(b => b.addEventListener('click', () => {
+    const fixed = window.RF_FIXED_LANG;
+    if (fixed) { location.href = '/rifqa/' + (b.dataset.lang === 'ar' ? '' : b.dataset.lang + '/'); return; }
+    applyLang(b.dataset.lang);
+  }));
   $('#overlay').addEventListener('click', e => { if (e.target.id === 'overlay') closeSheet(); });
   document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
   initMap();
