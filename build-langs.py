@@ -20,7 +20,7 @@ def url(page, lang):
     if lang == 'ar':
         return BASE + '/' if page == 'index' else BASE + '/' + page + '.html'
     if lang == 'en':
-        return BASE + '/index-en.html' if page == 'index' else BASE + '/' + page + '-en.html'
+        return BASE + '/en/' if page == 'index' else BASE + '/en/' + page + '.html'
     if page == 'index':
         return BASE + '/' + lang + '/'   # صيغة واحدة: الشرطة في التلاتة (canonical · hreflang · sitemap)
     return BASE + '/' + lang + '/' + page + '.html'
@@ -28,13 +28,13 @@ def url(page, lang):
 
 def link_target(name, lang):
     if name == 'index.html':
-        return '/hisn/' if lang == 'ar' else ('/hisn/index-en.html' if lang == 'en' else '/hisn/' + lang + '/')
+        return '/rifqa/' if lang == 'ar' else ('/rifqa/en/' if lang == 'en' else '/rifqa/' + lang + '/')
     stem = name[:-5]
     if lang == 'ar':
-        return '/hisn/' + name
+        return '/rifqa/' + name
     if lang == 'en':
-        return '/hisn/' + stem + '-en.html'
-    return '/hisn/' + lang + '/' + name
+        return '/rifqa/en/' + name
+    return '/rifqa/' + lang + '/' + name
 
 
 TAG = re.compile(r'<[^>]*>')
@@ -169,6 +169,11 @@ def main():
             if lang == 'ar':
                 out = os.path.join(DIST, 'index.html' if page == 'index' else page + '.html')
             elif lang == 'en':
+                os.makedirs(os.path.join(DIST, 'en'), exist_ok=True)
+                out = os.path.join(DIST, 'en', 'index.html' if page == 'index' else page + '.html')
+                open(out, 'w', encoding='utf-8').write(html)
+                n += 1
+                # العنوان القديم يفضل شغال، canonical بتاعه بيشاور على /en/
                 out = os.path.join(DIST, 'index-en.html' if page == 'index' else page + '-en.html')
             else:
                 os.makedirs(os.path.join(DIST, lang), exist_ok=True)
