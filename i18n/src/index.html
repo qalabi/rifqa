@@ -877,7 +877,7 @@ footer.site .sp{flex:1}
   <div class="wrap">
     <div class="kicker" data-i18n="kicker">أقرب طاولة</div>
     <h1 data-i18n-html="h1">أقرب المطاعم حواليك، <em>وطريقة تواصل المطعم المعلنة</em> على بُعد ضغطة.</h1>
-    <p data-i18n="heroP">مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap. رِفقة بتفتحلك طريقة التواصل اللي المطعم ناشرها بنفسه: اتصال، واتساب لو ناشره، أو إيميل. إحنا بنسجّل اللي أنت بتأكده إنك بعتّه — من غير ما ندّعي إننا بنتحقق من التسليم، ومفيش دفع.</p>
+    <p data-i18n="heroP">مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap. رِفقة تفتح لك طريقة التواصل التي ينشرها المطعم بنفسه: اتصال، واتساب لو ناشره، أو إيميل. إحنا بنسجّل اللي أنت بتأكده إنك بعتّه — من غير ما ندّعي إننا بنتحقق من التسليم، ومفيش دفع.</p>
   </div>
 </section>
 
@@ -907,7 +907,7 @@ footer.site .sp{flex:1}
       <button class="chip" type="button" data-type="restaurant">مطاعم</button>
       <button class="chip" type="button" data-type="fast_food">سريع</button>
       <button class="chip" type="button" data-type="cafe">مقاهي</button>
-      <button class="chip" type="button" id="chOnly" data-i18n="onlyCh" style="margin-inline-start:auto">فيه وسيلة تواصل</button>
+      <button class="chip" type="button" id="chOnly" data-i18n="onlyCh" style="margin-inline-start:auto">توجد وسيلة تواصل</button>
     </div>
   </div>
 
@@ -928,7 +928,7 @@ footer.site .sp{flex:1}
 
   <section class="mine" id="mine" hidden>
     <h2 data-i18n="mineTitle">طلباتي</h2>
-    <p style="color:var(--muted);font-size:13px;margin:0 0 10px" data-i18n="mineNote">محفوظة على جهازك فقط. «مُرسل» معناها إنك أكدت إنك بعتّ الطلب من الوسيلة اللي اخترتها — إحنا مش بنتحقق من التسليم، والتأكيد بيجي من المطعم.</p>
+    <p style="color:var(--muted);font-size:13px;margin:0 0 10px" data-i18n="mineNote">محفوظة على جهازك فقط. «مُرسل» معناها إنك أكدت إنك بعتّ الطلب من الوسيلة اللي اخترتها — نحن لا نتحقق من التسليم، والتأكيد يأتي من المطعم.</p>
     <div id="mineList"></div>
   </section>
 </div>
@@ -937,7 +937,7 @@ footer.site .sp{flex:1}
   <div class="wrap row">
     <span data-i18n="footL">رِفقة — أقرب المطاعم وطريقة التواصل المعلنة لكل مطعم.</span>
     <span class="sp"></span>
-    <span data-i18n="footR">بيانات الأماكن من OpenStreetMap (ODbL). مفيش تأكيد آلي، مفيش دفع، مفيش تتبّع.</span>
+    <span data-i18n="footR">بيانات الأماكن من OpenStreetMap (ODbL). لا تأكيد آلي، ولا دفع، ولا تتبّع.</span>
   </div>
 
 <div id="masar-mail" style="max-width:1100px;margin:26px auto 10px;padding:0 16px"></div>
@@ -972,7 +972,7 @@ const T = {
     dir: 'rtl', brand: 'رِفقة',
     kicker: 'أقرب طاولة',
     h1: 'أقرب المطاعم حواليك، <em>وطريقة تواصل المطعم المعلنة</em> على بُعد ضغطة.',
-    heroP: 'مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap. رِفقة بتفتحلك طريقة التواصل اللي المطعم ناشرها بنفسه: اتصال، واتساب لو ناشره، أو إيميل. إحنا بنسجّل اللي أنت بتأكده إنك بعتّه — من غير ما ندّعي إننا بنتحقق من التسليم، ومفيش دفع.',
+    heroP: 'مسافات محسوبة من موقعك الحقيقي على بيانات OpenStreetMap. رِفقة تفتح لك طريقة التواصل التي ينشرها المطعم بنفسه: اتصال، واتساب لو ناشره، أو إيميل. إحنا بنسجّل اللي أنت بتأكده إنك بعتّه — من غير ما ندّعي إننا بنتحقق من التسليم، ومفيش دفع.',
     searchPh: 'مدينة أو حي أو مطعم',
     useMine: 'استخدم موقعي',
     searchBtn: 'ابحث هنا',
@@ -981,21 +981,21 @@ const T = {
     tRest: 'مطاعم', tFast: 'سريع', tCafe: 'مقاهي',
     statusIdle: 'حدّد مكانك، وهنجيب أقرب المطاعم.',
     startTitle: 'ابدأ بمكانك',
-    startBody: 'اضغط «استخدم موقعي» عشان نجيب أقرب المطاعم حواليك، أو اكتب اسم مدينة أو حي فوق. مفيش مدينة محفوظة بشكل مسبق.',
+    startBody: 'اضغط «استخدم موقعي» لنأتي بأقرب المطاعم من حولك، أو اكتب اسم مدينة أو حي فوق. لا مدينة محفوظة مسبقًا.',
     startBtn: 'استخدم موقعي',
     srcLabel: 'البيانات:',
     mineTitle: 'طلباتي',
-    mineNote: 'محفوظة على جهازك فقط. «مُرسل» معناها إنك أكدت إنك بعتّ الطلب من الوسيلة اللي اخترتها — إحنا مش بنتحقق من التسليم، والتأكيد بيجي من المطعم.',
+    mineNote: 'محفوظة على جهازك فقط. «مُرسل» معناها إنك أكدت إنك بعتّ الطلب من الوسيلة اللي اخترتها — نحن لا نتحقق من التسليم، والتأكيد يأتي من المطعم.',
     footL: 'رِفقة — أقرب المطاعم وطريقة التواصل المعلنة لكل مطعم.',
-    footR: 'بيانات الأماكن من OpenStreetMap (ODbL). مفيش تأكيد آلي، مفيش دفع، مفيش تتبّع.',
+    footR: 'بيانات الأماكن من OpenStreetMap (ODbL). لا تأكيد آلي، ولا دفع، ولا تتبّع.',
     acctLine: 'حسابك في كل المواقع',
-    locating: 'بنحدّد موقعك…',
+    locating: 'نحدّد موقعك…',
     searching: 'بندوّر على أقرب المطاعم…',
     found: (n, r, place) => `${n} مكان في نطاق ${r} من ${place}`,
-    none: 'مفيش أماكن في النطاق ده. وسّع النطاق أو غيّر النوع.',
-    geoDenied: 'المتصفح رفض الوصول لموقعك. اكتب اسم المدينة أو الحي.',
+    none: 'لا أماكن في هذا النطاق. وسّع النطاق أو غيّر النوع.',
+    geoDenied: 'المتصفح رفض الوصول إلى موقعك. اكتب اسم المدينة أو الحي.',
     geoFail: 'معرفناش نحدّد موقعك. اكتب اسم المدينة أو الحي.',
-    netErr: 'مصدر البيانات مش راضي يستجيب دلوقتي. جرّب تاني بعد لحظات.',
+    netErr: 'مصدر البيانات لا يستجيب الآن. جرّب مرة أخرى بعد لحظات.',
     fromCache: 'من آخر بحث محفوظ',
     walk: 'مشي',
     walkNote: 'تقديري',
@@ -1004,43 +1004,43 @@ const T = {
     book: 'اطلب حجز',
     rating: 'التقييم',
     directions: 'الاتجاهات',
-    noChannel: 'مفيش وسيلة تواصل منشورة',
+    noChannel: 'لا وسيلة تواصل منشورة',
     chWa: 'واتساب', chCall: 'اتصال', chMail: 'إيميل', chSite: 'موقعه',
-    noChannelLong: 'المطعم ده مش ناشر رقم ولا بريد على OpenStreetMap، فمفيش طريقة توصل له من هنا — عندك موقعه أو مكانه على الخريطة بس.',
+    noChannelLong: 'هذا المطعم لا ينشر رقمًا ولا بريدًا على OpenStreetMap، فلا طريقة للوصول إليه من هنا — عندك موقعه أو مكانه على الخريطة بس.',
     bookTitle: 'طلب حجز',
     step1: '١ البيانات', step2: '٢ الإرسال',
     fDate: 'التاريخ', fTime: 'الوقت', fParty: 'عدد الأفراد', fName: 'اسمك', fPhone: 'تليفونك',
     fNote: 'ملاحظة (اختياري)',
     chLabel: 'وسيلة الإرسال',
-    previewHd: 'الرسالة اللي هتتبعت زي ما هي',
-    notice: 'الطلب بيتفتح في واتسابك أو تطبيق التليفون أو بريدك، على وسيلة التواصل اللي المطعم ناشرها بنفسه. المطعم هو اللي يأكد. إحنا مش بنأكد حجز ولا بنضمن وصوله، ومفيش أي دفع.',
+    previewHd: 'الرسالة التي ستُرسل كما هي',
+    notice: 'يُفتح الطلب في واتساب أو تطبيق الهاتف أو بريدك، على وسيلة التواصل اللي المطعم ناشرها بنفسه. المطعم هو اللي يأكد. نحن لا نؤكد حجزًا ولا نضمن وصوله، ولا يوجد أي دفع.',
     openWa: 'افتح واتساب وابعت',
     callNow: 'اتصل بالمطعم',
     mailIt: 'افتح الإيميل وابعت',
     openSite: 'افتح موقع المطعم',
-    sentQ: 'بعتّ الطلب؟',
-    sentBtn: 'أيوه، بعتّه',
-    notNow: 'مش دلوقتي',
-    sentSaved: 'اتسجل عندك كـ«مُرسل — بانتظار تأكيد المطعم».',
-    reqPhone: 'اكتب رقم تليفونك عشان المطعم يرد عليك.',
+    sentQ: 'هل أرسلت الطلب؟',
+    sentBtn: 'نعم، أرسلته',
+    notNow: 'ليس الآن',
+    sentSaved: 'سُجّل عندك كـ«مُرسل — بانتظار تأكيد المطعم».',
+    reqPhone: 'اكتب رقم هاتفك ليرد عليك المطعم.',
     reqName: 'اكتب اسمك.',
     sent: 'مُرسل',
     sentVia: 'تم الإرسال على',
     confirmFromRest: 'بانتظار تأكيد المطعم',
     remove: 'حذف',
-    mineEmpty: 'لسه مفيش طلبات.',
+    mineEmpty: 'لا طلبات بعد.',
     close: 'إغلاق',
     msgIntro: 'طلب حجز طاولة',
     msgParty: 'عدد الأفراد', msgDate: 'التاريخ', msgTime: 'الوقت', msgName: 'الاسم', msgPhone: 'التليفون', msgNote: 'ملاحظة',
-    msgOut: 'الطلب ده اتبعت من موقع رِفقة. برجاء تأكيد الحجز أو اقتراح وقت تاني.',
-    noHours: 'المواعيد مش منشورة',
+    msgOut: 'هذا الطلب أُرسل من موقع رِفقة. برجاء تأكيد الحجز أو اقتراح وقت آخر.',
+    noHours: 'المواعيد غير منشورة',
     approx: 'حوالي',
-    onlyCh: 'فيه وسيلة تواصل',
+    onlyCh: 'توجد وسيلة تواصل',
     chCount: (a, b) => `${a} من ${b} ناشرين وسيلة تواصل`,
     src: 'المصدر',
     siteBtn: 'موقع المطعم',
     ratingMap: 'التقييم على الخريطة',
-    noRatingSrc: 'مفيش تقييمات من المصدر',
+    noRatingSrc: 'لا تقييمات من المصدر',
     dataNote: 'OpenStreetMap مفيهوش تقييمات ولا أسعار. زر «التقييم على الخريطة» بيفتح المكان على خرائط جوجل بإحداثياته بالظبط، والتقييم الحقيقي هناك.',
     refresh: 'تحديث',
   },
@@ -1589,7 +1589,7 @@ function renderSkeleton() {
   $('#list').innerHTML = Array.from({ length: 5 }).map(() => '<div class="skel"></div>').join('');
 }
 function renderEmpty(msg) {
-  $('#list').innerHTML = `<div class="panel"><h3>${esc(state.lang === 'ar' ? 'مفيش نتايج' : 'No results')}</h3><p>${esc(msg)}</p></div>`;
+  $('#list').innerHTML = `<div class="panel"><h3>${esc(state.lang === 'ar' ? 'لا نتائج' : 'No results')}</h3><p>${esc(msg)}</p></div>`;
   drawMarkers();
 }
 
@@ -1614,7 +1614,7 @@ function initMap() {
         n.id = 'mapTileNote';
         n.setAttribute('role', 'status');
         n.style.cssText = 'position:absolute;inset-inline:10px;bottom:10px;z-index:600;background:#fff;border:1px solid #e2e2e2;border-radius:10px;padding:8px 10px;font:400 12.5px/1.5 system-ui,sans-serif;color:#41505f;box-shadow:0 2px 8px rgba(0,0,0,.08)';
-        n.textContent = 'الخريطة مش بتحمّل دلوقتي — القايمة والأرقام شغالة زي ما هي.';
+        n.textContent = 'الخريطة لا تُحمَّل الآن — القائمة والأرقام تعمل كما هي.';
         host.appendChild(n);
       }
     }
@@ -1671,7 +1671,7 @@ function buildMessage(it, f) {
   ];
   if (f.note) lines.push(`${t('msgNote')}: ${f.note}`);
   lines.push('');
-  lines.push(ar ? 'الطلب ده اتبعت من موقع رِفقة. برجاء تأكيد الحجز أو اقتراح وقت تاني.' : 'Sent from RIFQA. Please confirm the table or suggest another time.');
+  lines.push(ar ? 'هذا الطلب أُرسل من موقع رِفقة. برجاء تأكيد الحجز أو اقتراح وقت آخر.' : 'Sent from RIFQA. Please confirm the table or suggest another time.');
   return lines.join('\n');
 }
 function todayISO() {
